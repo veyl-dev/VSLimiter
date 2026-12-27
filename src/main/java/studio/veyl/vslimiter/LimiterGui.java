@@ -40,13 +40,17 @@ public final class LimiterGui {
     }
     public void openScan(Player p){
         Inventory inv=create(p,"scan",5,"&3&lVSLimiter &8» &fArea Scan");
-        Location l=p.getLocation();String chunk=l.getChunk().getX()+", "+l.getChunk().getZ();
+        Location l=p.getLocation();String chunk=l.getWorld().getName()+":"+l.getChunk().getX()+","+l.getChunk().getZ();
         item(inv,4,"MAP","&b&lArea Scan","&7Chunk: &f"+chunk,"&7Radius: &f"+manager.limit("check-radius"));
+        int[] blocks=manager.countChunkBlocks(l.getBlock());
         double r=manager.limit("check-radius");
         int monsters=manager.nearbyCount(p,r,Monster.class),animals=manager.nearbyCount(p,r,Animals.class);
         int villagers=manager.nearbyCount(p,r,Villager.class),drops=manager.nearbyCount(p,r,Item.class);
-        scanItem(inv,10,"ZOMBIE_HEAD",msg(p,"monsters"),monsters,manager.limit("monsters"));
-        scanItem(inv,12,"WHEAT",msg(p,"animals"),animals,manager.limit("animals"));
+        scanItem(inv,10,"REDSTONE",msg(p,"redstone-chunk"),blocks[0],manager.limit("redstone-blocks"));
+        scanItem(inv,11,"HOPPER",msg(p,"hoppers-chunk"),blocks[1],manager.limit("hoppers"));
+        scanItem(inv,12,"OBSERVER",msg(p,"pistons-chunk"),blocks[2],manager.limit("piston-observer"));
+        scanItem(inv,14,"ZOMBIE_HEAD",msg(p,"monsters"),monsters,manager.limit("monsters"));
+        scanItem(inv,15,"WHEAT",msg(p,"animals"),animals,manager.limit("animals"));
         scanItem(inv,16,"EMERALD",msg(p,"villagers"),villagers,manager.limit("villagers"));
         scanItem(inv,22,"CHEST",msg(p,"items"),drops,manager.limit("dropped-items"));
         item(inv,30,"COMPASS",msg(p,"refresh"));item(inv,32,"LAVA_BUCKET",msg(p,"clear-items"));
