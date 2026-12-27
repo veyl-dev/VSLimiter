@@ -48,7 +48,7 @@ public final class LimiterManager {
     private void warn(String key,String type){
         long now=System.currentTimeMillis(),cooldown=plugin.getConfig().getLong("general.warning-cooldown-seconds",10)*1000L;
         if(now-warnings.getOrDefault(key,0L)<cooldown)return;warnings.put(key,now);
-        for(Player p:Bukkit.getOnlinePlayers())if(admin(p)){String msg=data.message(p,type.equals("redstone")?"staff-redstone":"staff-piston").replace("{chunk}",key);p.sendMessage(plugin.color(plugin.prefix(p)+msg));p.sendActionBar(plugin.color("&cVSLimiter &8» "+msg));p.playSound(p.getLocation(),Sound.BLOCK_NOTE_BLOCK_BASS,1f,.6f);}
+        for(Player p:Bukkit.getOnlinePlayers())if(admin(p)){String msg=data.message(p,type.equals("redstone")?"staff-redstone":"staff-piston").replace("{chunk}",key);p.sendMessage(plugin.color(plugin.prefix(p)+msg));p.sendActionBar(plugin.color("&cVSLimiter &8» "+msg));p.sendTitle("§cVSLimiter Alert",msg.replace('&','§'),5,35,10);p.playSound(p.getLocation(),Sound.BLOCK_NOTE_BLOCK_BASS,1f,.6f);}
     }
     public int clearItems(Player p){int removed=0;double r=limit("check-radius");for(Entity e:p.getNearbyEntities(r,r,r))if(e instanceof Item item&&item.getLocation().distanceSquared(p.getLocation())<=r*r){item.remove();removed++;}return removed;}
 }
