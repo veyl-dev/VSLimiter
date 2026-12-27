@@ -6,8 +6,8 @@ import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.block.*;
 import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.ItemSpawnEvent;
 import org.bukkit.event.inventory.*;
-import org.bukkit.event.piston.*;
 
 public final class LimiterListener implements Listener {
     private final VSLimiterPlugin plugin;private final LimiterManager manager;private final LimiterGui gui;
