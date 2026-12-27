@@ -1,0 +1,56 @@
+# VSLimiter - Veyl Studio
+general:
+  default-language: en
+  warning-cooldown-seconds: 10
+  counter-reset-ticks: 20
+  block-scan:
+    enabled: true
+    radius: 24
+  limits-enabled:
+    redstone-blocks: true
+    hoppers: true
+    piston-observer: true
+    redstone-pulses: true
+    piston-moves: true
+    monsters: true
+    animals: true
+    villagers: true
+    dropped-items: true
+permissions:
+  admin: vslimiter.admin
+  bypass: vslimiter.bypass
+messages:
+  prefix: '&8&lVS&b&lLIMITER &8» '
+limits:
+  redstone-blocks: {default: 90, minimum: 10}
+  hoppers: {default: 32, minimum: 1}
+  piston-observer: {default: 32, minimum: 1}
+  redstone-pulses: {default: 180, minimum: 20}
+  piston-moves: {default: 45, minimum: 5}
+  check-radius: {default: 32, minimum: 8}
+  monsters: {default: 35, minimum: 1}
+  animals: {default: 45, minimum: 1}
+  villagers: {default: 16, minimum: 1}
+  dropped-items: {default: 80, minimum: 10}
+gui:
+  materials:
+    nether_star: NETHER_STAR
+    compass: COMPASS
+    comparator: COMPARATOR
+    book: BOOK
+    paper: PAPER
+    lava_bucket: LAVA_BUCKET
+    barrier: BARRIER
+    arrow: ARROW
+    red_dye: RED_DYE
+    lime_dye: LIME_DYE
+    redstone: REDSTONE
+    hopper: HOPPER
+    observer: OBSERVER
+    redstone_torch: REDSTONE_TORCH
+    piston: PISTON
+    zombie_head: ZOMBIE_HEAD
+    wheat: WHEAT
+    emerald: EMERALD
+    chest: CHEST
+    map: MAP

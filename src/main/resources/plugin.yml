@@ -1,0 +1,22 @@
+name: VSLimiter
+version: 1.0.0
+main: studio.veyl.vslimiter.VSLimiterPlugin
+api-version: '1.21'
+author: Veyl Studio
+description: Configurable redstone, entity and item limiter.
+commands:
+  vslimiter:
+    description: Open and manage the VSLimiter control panel.
+    usage: /vslimiter [gui|scan|settings|stats|set|reset|reload]
+    aliases: [limiter, fblimiter]
+  vslang:
+    description: Change your VSLimiter language.
+    usage: /vslang [cz|en|sk|de|pl]
+    aliases: [fblang]
+permissions:
+  vslimiter.admin:
+    description: Access VSLimiter administration tools.
+    default: op
+  vslimiter.bypass:
+    description: Bypass placement limits.
+    default: false
