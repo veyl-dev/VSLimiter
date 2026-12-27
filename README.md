@@ -4,7 +4,7 @@
 
 ## Requirements
 - Paper or a compatible fork (Purpur supported)
-- Minecraft 1.21.1+ API line
+- Paper 1.21.11 API (Purpur compatible)
 - Java 21
 
 ## Features
