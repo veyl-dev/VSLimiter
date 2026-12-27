@@ -24,7 +24,9 @@ public final class LimiterManager {
     public void resetLimits(){data.resetLimits();data.ensureDefaults();data.save();}
     public long stat(String key){return data.stat(key);}
     public void increment(String key){data.increment(key);}
+    public void resetStats(){data.resetStats();data.save();}
     public String chunkKey(Location l){Chunk c=l.getChunk();return l.getWorld().getName()+":"+c.getX()+","+c.getZ();}
+    public String chunkKey(Block b){return chunkKey(b.getLocation());}
     public int[] countChunkBlocks(Block target){
         int red=0,hoppers=0,pistons=0;Chunk chunk=target.getChunk();World world=target.getWorld();
         int radius=Math.max(1,plugin.getConfig().getInt("general.block-scan.radius",24));
