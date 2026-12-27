@@ -1,6 +1,6 @@
 # VSLimiter - Veyl Studio
 general:
-  default-language: en
+  default-language: cz
   warning-cooldown-seconds: 10
   counter-reset-ticks: 20
   block-scan:
